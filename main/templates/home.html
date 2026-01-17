@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Workshop Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #F8F3EE;
+            font-family: "Poppins", sans-serif;
+            color: #4A3A32;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO */
+      .hero {
+    background: linear-gradient(to bottom, rgba(138, 75, 59, 0.7), rgba(199, 154, 132, 0.7)),
+                url("{% static 'images/workshop1.avif' %}") center/cover no-repeat;
+    padding: 250px 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 0 40px 40px;
+    color: white;
+    text-align: center;
+    min-height: 750px;
+}
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn-hero {
+            background-color: #fff;
+            color: #8A4B3B;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-hero:hover {
+            background-color: #F8EDE6;
+        }
+
+        /* ABOUT SECTION */
+        #about-section {
+            background-color: #FFF8F3;
+            padding: 70px 30px;
+            border-radius: 30px;
+            margin: 60px auto;
+            width: 90%;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-title {
+            font-size: 30px;
+            font-weight: 600;
+            color: #8A4B3B;
+        }
+
+        .about-desc {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            font-size: 16px;
+            color: #54423A;
+        }
+
+        .highlight-box {
+            background-color: #F2E6DE;
+            padding: 18px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box h5 {
+            color: #8A4B3B;
+            font-weight: 600;
+        }
+
+        .contact-box {
+            background-color: #EAD7CC;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .contact-box h5 {
+            color: #8A4B3B;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+            color: white;
+            padding: 25px 10px;
+            margin-top: 60px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about-section">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Explore Workshops & Learn Something New</h1>
+        <p>Join diverse workshops — tech, creativity, personal growth — all in one place.</p>
+        <br>
+        <a href="{% url 'login' %}" class="btn-hero">Explore Workshops</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about-section">
+        <h2 class="about-title text-center">About Workshop Hub</h2>
+        <p class="about-desc">
+            Workshop Hub is a learning platform designed for students, professionals, and lifelong learners.
+            Join enriching workshops in <strong>technology, finance, creativity, business, and personal growth</strong>.
+        </p>
+
+        <div class="highlight-box">
+            <h5>🎯 Our Mission</h5>
+            <p>Making learning accessible, affordable & engaging for everyone.</p>
+        </div>
+
+        <div class="highlight-box">
+            <h5>💡 Our Vision</h5>
+            <p>To become India’s most trusted platform for skill development.</p>
+        </div>
+
+        <div class="contact-box">
+            <h5>📞 Contact Us</h5>
+            <p><strong>Email:</strong> workshophub@gmail.com</p>
+            <p><strong>Phone:</strong> +91 8590839652</p>
+
+            <h5>📍 Office Address</h5>
+            <p>
+                Workshop Hub<br>
+                Nadakkavu, Kozhikode <br>
+                Kerala, India – 673011
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Workshop Hub • All Rights Reserved
+    </footer>
+
+</body>
+
+</html>

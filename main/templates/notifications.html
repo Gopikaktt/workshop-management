@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <title>Notifications</title>
+
+    <style>
+        :root {
+            --bg-color: #1b1f24;
+            --card-bg: #2e2e2e;
+            --primary-color: #D9A066;
+            --text-color: #f1f1f1;
+            --text-muted: #b0a594;
+            --btn-color: #8A4B3B;
+            --btn-hover: #B07563;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding:  0;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+
+        h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .back-btn {
+            margin-bottom: 20px;
+            border-color: var(--btn-color);
+            color: var(--btn-color);
+        }
+
+        .back-btn:hover {
+            background-color: var(--btn-color);
+            color: #fff;
+        }
+
+        .notification-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .notification-card p {
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .notification-card small {
+            color: var(--text-muted);
+        }
+
+        .notification-card a {
+            float: right;
+            font-size: 1.1rem;
+        }
+
+        .alert-secondary {
+            background-color: #2e2e2e;
+            color: var(--text-muted);
+            border: none;
+        }
+      .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container mt-5">
+
+        <!-- Back Button -->
+        <a href="{% if request.user.profile.role == 'user' %}{% url 'user_home' %}
+        {% else %}{% url 'organizer_dashboard' %}{% endif %}" class="btn btn-outline-light back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+
+        <h3>Notifications</h3>
+
+        <!-- Notifications List -->
+        {% for n in notifications %}
+        <div class="card notification-card mb-3">
+            <div class="card-body">
+                <p class="card-text">{{ n.message }}</p>
+                <small class="text-muted">{{ n.created_at|date:"d M Y H:i" }}</small>
+                <a href="{% url 'notification_delete' n.id %}" class="text-danger">
+                    <i class="bi bi-trash"></i>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-secondary text-center">
+            <i class="fas fa-bell-slash me-2"></i> No notifications available.
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

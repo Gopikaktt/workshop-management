@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Feedback</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f3e9dc; /* Light coffee */
+            font-family: "Poppins", sans-serif;
+        }
+
+        .page-wrapper {
+            max-width: 950px;
+            margin: 50px auto;
+        }
+
+        .custom-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        h2 {
+            color: #5d3a1a;  /* Dark coffee text */
+            font-weight: 600;
+        }
+
+        .btn-coffee {
+            background-color: #8b5e34;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .btn-coffee:hover {
+            background-color: #704a2b;
+        }
+
+        table th {
+            background-color: #8b5e34;   /* Coffee header */
+            color: white;
+        }
+
+        table td {
+            background-color: #fffdf8;
+            vertical-align: middle;
+        }
+
+        table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+    .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="container page-wrapper">
+        <div class="custom-card">
+
+            <!-- Header + Back Button -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Feedback for Your Events</h2>
+                <a href="{% url 'organizer_dashboard' %}" class="btn btn-coffee">← Back</a>
+            </div>
+
+            {% if feedbacks %}
+            <table class="table table-bordered shadow-sm">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>User</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for feedback in feedbacks %}
+                    <tr>
+                        <td>{{ feedback.event.title }}</td>
+                        <td>{{ feedback.user.username }}</td>
+                        <td>{{ feedback.rating }}</td>
+                        <td>{{ feedback.comment }}</td>
+                        <td>{{ feedback.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-center text-muted">No feedback received yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+
+</html>

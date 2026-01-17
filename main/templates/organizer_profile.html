@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Profile</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+
+  <style>
+    body {
+      background-color: #857a72; /* Soft warm background */
+      font-family: 'Poppins', sans-serif;
+      color: #322618;
+      padding:  0;
+    }
+
+    .profile-card {
+      background: #e3e1e1;
+      border-radius: 20px;
+      padding: 35px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 8px 25px rgba(138, 75, 59, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(138, 75, 59, 0.25);
+    }
+
+    .profile-title {
+      font-weight: 700;
+      font-size: 28px;
+      color: #8A4B3B;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #B07563;
+      display: inline-block;
+      width: 100px;
+    }
+
+    .info-value {
+      color: #322618;
+      font-size: 17px;
+    }
+
+    .btn-edit {
+      border-radius: 30px;
+      padding: 10px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #8A4B3B, #B07563);
+      color: #fff;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-edit:hover {
+      opacity: 0.9;
+    }
+
+    .btn-back {
+      background-color: #B07563;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 25px;
+      padding: 8px 20px;
+      display: inline-block;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      opacity: 0.9;
+      text-decoration: none;
+      color: #fff;
+    }
+ .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <!-- Back Button -->
+        <a href="{% url 'organizer_dashboard' %}" class="btn btn-back mt-5">
+          ← Back to Dashboard
+        </a>
+
+        <div class="profile-card">
+
+          <h3 class="text-center profile-title mb-4">Organizer Profile</h3>
+
+          <div class="info-row mb-3">
+            <span class="info-label">Username :</span>
+            <span class="info-value">{{ profile.user.username }}</span>
+          </div>
+
+          <div class="info-row mb-3">
+            <span class="info-label">Email :</span>
+            <span class="info-value">{{ profile.user.email }}</span>
+          </div>
+
+          <div class="info-row mb-3">
+            <span class="info-label">Role :</span>
+            <span class="info-value text-capitalize">{{ profile.role }}</span>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="{% url 'edit_profile_organizer' %}" class="btn btn-edit shadow">
+              Edit Profile
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

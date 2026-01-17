@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Details</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8A4B3B;
+            --secondary-color: #B07563;
+            --bg-color: #FFF3EA;
+            --card-bg: #ffffff;
+            --text-dark: #322618;
+            --text-muted: #5b4a42;
+            --btn-gradient: linear-gradient(90deg, #8A4B3B, #B07563);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding:  0;
+        }
+
+        .container {
+            max-width: 900px;
+        }
+
+        .event-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(138, 75, 59, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(138, 75, 59, 0.15);
+        }
+
+        .event-detail-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover .event-detail-img {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .badge-mode {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .btn-custom {
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn-back {
+            background: var(--secondary-color);
+            color: #fff;
+        }
+
+        .btn-back:hover {
+            opacity: 0.9;
+        }
+
+        .btn-register {
+            background: var(--btn-gradient);
+            color: #fff;
+        }
+
+        .btn-register:hover {
+            opacity: 0.9;
+        }
+
+        .d-flex-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 576px) {
+            .event-detail-img {
+                height: 220px;
+            }
+
+            .d-flex-buttons {
+                flex-direction: column;
+            }
+        }
+   .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container mt-4 mb-4">
+
+        {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="event-card mt-5">
+
+            {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-detail-img">
+            {% endif %}
+
+            <h2>{{ event.title }}</h2>
+
+            <p><strong>Description:</strong> {{ event.description }}</p>
+            <p><strong>Instructor:</strong> {{ event.organizer.username }}</p>
+            <p><strong>Date:</strong> {{ event.date }}</p>
+            <p><strong>Time:</strong> {{ event.time }}</p>
+           
+            <p><strong>Location:</strong> {{ event.location }}</p>
+            <p><strong>Fee:</strong> ₹{{ event.fee }}</p>
+
+            <div class="d-flex-buttons">
+                <a href="{% url 'event_manage' %}" class="btn btn-back btn-custom">← Back</a>
+
+               
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

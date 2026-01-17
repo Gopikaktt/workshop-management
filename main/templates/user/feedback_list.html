@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+  <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+
+  <title>Workshop Feedback</title>
+
+  <style>
+    :root {
+      --primary-color: #8A4B3B;
+      --secondary-color: #B07563;
+      --accent-color: #d27e2a;
+      --bg-color: #bcb0a5;
+      --card-bg: #ffffff;
+      --text-dark: #5d554b;
+      --text-muted: #bea59a;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding:  0;
+    }
+
+    .container h2 {
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .btn-outline-primary {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--accent-color);
+      color: #fff;
+    }
+
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(138, 75, 59, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(138, 75, 59, 0.2);
+    }
+
+    .card-title {
+      color: var(--primary-color);
+    }
+
+    .card-text {
+      color: var(--text-muted);
+    }
+
+    .btn-sm-primary {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .btn-sm-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-sm-danger {
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Empty state */
+    .empty-state-circle {
+      width: 100px;
+      height: 100px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+      font-size: 40px;
+      color: #fff;
+    }
+
+    .text-secondary {
+      color: #5b4a42 !important;
+    }
+
+    @media (max-width: 576px) {
+      .card-body {
+        padding: 15px;
+      }
+    }
+
+     .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+  <div class="container py-4 mt-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+      <h2 class="fw-bold">Your Workshop Feedback</h2>
+      <a href="{% url 'user_home' %}" class="btn btn-outline-primary btn-sm mt-2 mt-md-0">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <!-- Feedback List -->
+    {% if feedbacks %}
+    <div class="row">
+      {% for fb in feedbacks %}
+      <div class="col-md-6 mb-4">
+        <div class="card border-0">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">{{ fb.event.title }}</h5>
+            <p class="text-muted small mb-2">Submitted on {{ fb.created_at|date:"M d, Y" }}</p>
+            <hr>
+            <p class="card-text">{{ fb.comment }}</p>
+            <div class="mt-2 d-flex gap-2 flex-wrap">
+              <a href="{% url 'edit_feedback' fb.pk %}" class="btn btn-sm-primary">Edit</a>
+              <a href="{% url 'delete_feedback' fb.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+
+    <!-- Empty State -->
+    <div class="text-center py-5">
+      <div class="empty-state-circle mb-3">🙂</div>
+      <h4 class="text-muted">No Feedback Found</h4>
+      <p class="text-secondary">You haven’t submitted feedback for any workshops yet.</p>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

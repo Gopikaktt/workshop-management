@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+:root {
+  --accent-1: #8A4B3B;
+  --accent-2: #B07563;
+  --bg: #FFF3EA;
+  --card-bg: #ffffff;
+  --footer-bg: #322618;
+  --footer-color: #fff;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+}
+
+/* main wrapper to push footer down */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* main content area */
+.main-content {
+  flex: 1;
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* welcome box */
+.welcome-box {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border-radius: 20px;
+  padding: 36px;
+  color: #fff;
+  width: 100%;
+  max-width: 1100px;
+  box-shadow: 0 10px 30px rgba(138, 75, 59, 0.15);
+  margin-bottom: 36px;
+  text-align: center;
+}
+.welcome-box h2 { margin: 0 0 10px 0; font-size: clamp(22px, 2.2vw, 30px); }
+.welcome-box p { margin: 0; opacity: 0.95; font-size: 16px; }
+
+/* grid cards */
+.cards-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.dashboard-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 190px;
+}
+.dashboard-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 35px rgba(138, 75, 59, 0.18);
+}
+.dashboard-card h5 { margin: 0 0 10px 0; font-weight: 700; color:#322618; }
+.dashboard-card p { margin:0; color:#5b4a42; font-size: 14.5px; line-height: 1.4; }
+
+.btn-custom {
+  display: block; /* make it take full width */
+  text-align: center; /* center the text */
+  border-radius: 14px;
+  padding: 12px 0; /* vertical padding */
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  width: 100%; /* ensure full width of parent */
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  margin-top: 12px;
+  text-decoration: none; /* remove underline */
+}
+
+.btn-custom:hover {
+  opacity: 0.92;
+  transform: translateY(-2px); /* subtle hover lift */
+}
+/* alert container */
+.alert-container {
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 20px;
+}
+
+/* footer */
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-color);
+  padding: 22px 20px;
+  text-align: center;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* responsive tweaks */
+@media (max-width: 480px) {
+  .main-content { padding: 24px 14px; }
+  .welcome-box { padding: 20px; }
+  .dashboard-card { padding: 18px; min-height: 160px; }
+  .btn-custom { font-size: 14px; }
+}
+
+/* Remove Bootstrap blue effects */
+.btn-custom,
+.btn-custom:visited,
+.btn-custom:focus,
+.btn-custom:active {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2)) !important;
+    color: #fff !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove blue border on click */
+.btn-custom:focus-visible {
+    outline: none !important;
+}
+
+/* Remove underline or blue link color */
+a.btn-custom {
+    text-decoration: none !important;
+    color: #fff !important;
+}
+</style>
+
+<div class="wrapper">
+
+  <div class="main-content">
+
+    {% if messages %}
+    <div class="alert-container">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="welcome-box">
+      <h2>Welcome, {{ request.user.username }} 👋</h2>
+      <p>Explore workshops, manage your registrations & keep learning!</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="dashboard-card">
+        <div>
+          <h5>Browse Workshops</h5>
+          <p>Discover upcoming workshops and register quickly.</p>
+        </div>
+        <a href="{% url 'user_event_list' %}" class="btn-custom">View Workshops</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div>
+          <h5>My Registrations</h5>
+          <p>See the workshops you've signed up for.</p>
+        </div>
+        <a href="{% url 'my_registered_events' %}" class="btn-custom">View Registrations</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div>
+          <h5>My Profile</h5>
+          <p>Update your personal details.</p>
+        </div>
+        <a href="{% url 'user_profile' %}" class="btn-custom">View Profile</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div>
+          <h5>My Feedback</h5>
+          <p>View or edit feedback you submitted for events.</p>
+        </div>
+        <a href="{% url 'view_feedback_user' %}?source=user" class="btn-custom">View Feedback</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div>
+          <h5>Notifications</h5>
+          <p>All alerts related to your workshops.</p>
+        </div>
+        <a href="{% url 'notifications' %}" class="btn-custom">View Notifications</a>
+      </div>
+
+      <div class="dashboard-card">
+        <div>
+          <h5>Logout</h5>
+          <p>Sign out securely from your account.</p>
+        </div>
+        <a href="{% url 'logout' %}" class="btn-custom">Logout</a>
+      </div>
+
+    </div> <!-- .cards-grid -->
+
+  </div> <!-- .main-content -->
+
+
+</div> <!-- .wrapper -->
+
+{% endblock %}
+ 

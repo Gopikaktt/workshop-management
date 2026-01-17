@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <!-- https://cdnjs.com/libraries/twitter-bootstrap/5.0.0-beta1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css"
+    />
+
+    <!-- Icons: https://getbootstrap.com/docs/5.0/extend/icons/ -->
+    <!-- https://cdnjs.com/libraries/font-awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+
+    <title>Hello, world!</title>
+  </head>
+  
+  <style>
+    body {
+      background-color: #FFF3EA;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      background-color: #ffffff;
+    }
+
+    h3 {
+      color: #322618;
+      font-weight: 500;
+    }
+
+    label {
+      font-weight: 500;
+      color: #5b4a42;
+    }
+
+    /* Darker feedback inputs */
+    .form-control, .form-select {
+      border: 2px solid #B07563;
+      border-radius: 8px;
+      background-color: #fff;
+      color: #322618;
+      transition: 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #8A4B3B;
+      box-shadow: 0 0 0 0.2rem rgba(138, 75, 59, 0.25);
+      outline: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #8A4B3B, #B07563);
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: #B07563;
+      border: none;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="container mt-5" style="margin-top: 90px !important;">
+    <div class="card mx-auto" style="max-width: 600px; margin-top: 50px; margin-bottom: 0px;">
+      <h3 class="text-center mb-4 ">Submit Feedback for {{ event.title }}</h3>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Rating (1–5)</label>
+          {{ form.rating }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Your Feedback</label>
+          {{ form.comment }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-2">
+          Submit Feedback
+        </button>
+
+        <a href="{% url 'my_registered_events' %}" class="btn btn-secondary w-100">
+          Back
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+
+    <!-- https://cdnjs.com/libraries/popper.js/2.5.4 -->
+    <!-- <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.5.4/umd/popper.min.js"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.min.js"
+    ></script> -->
+
+    <!-- More: https://getbootstrap.com/docs/5.0/getting-started/introduction/ -->
+  </body>
+</html>

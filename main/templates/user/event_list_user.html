@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block content %}
+<br>
+    <style>
+        :root {
+            --primary-color: #8A4B3B;
+            --secondary-color: #B07563;
+            --bg-color: #FFF3EA;
+            --card-bg: #ffffff;
+            --text-dark: #322618;
+            --text-muted: #5b4a42;
+            --btn-gradient: linear-gradient(90deg, #8A4B3B, #B07563);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            padding:  0;
+        
+           
+            
+        }
+
+        a.btn-details:hover {
+    color: #fff !important;
+    text-decoration: none !important;
+    background: var(--btn-gradient) !important;
+}
+
+        h2 {
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-top: 30px;
+        }
+
+        .btn-back {
+            background: var(--secondary-color);
+            color: #fff;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-weight: 500;
+            border: none;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .category-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 18px;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        .form-select {
+            border: 2px solid var(--secondary-color) !important;
+            border-radius: 10px !important;
+            box-shadow: none !important;
+            padding: 8px 12px;
+        }
+
+        .card {
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: 0 6px 18px rgba(138, 75, 59, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 14px 35px rgba(138, 75, 59, 0.2);
+        }
+
+        .workshop-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .workshop-img {
+            transform: scale(1.05);
+        }
+
+        .card-body h5 {
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .card-body p,
+        .list-group-item {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .badge-online {
+            background-color: #17a2b8;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .badge-offline {
+            background-color: #28a745;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .btn-details {
+            background: var(--btn-gradient);
+            color: #fff;
+            border-radius: 12px;
+            width: 100%;
+            padding: 10px 0;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .btn-details:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 576px) {
+            .workshop-img {
+                height: 180px;
+            }
+        }
+
+        /* Optional: overlay effect on image title */
+      .card-img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    text-align: center;
+    pointer-events: none; /* <-- Add this */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    
+}
+
+        .card:hover .card-img-overlay {
+            opacity: 1;
+        }
+    </style>
+
+    <div class="container">
+
+        {% if messages %}
+        <div class="mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+            <h2 >All Workshops</h2>
+            <a href="{% url 'user_home' %}" class="btn-back mt-2 mt-md-0">← Back</a>
+        </div>
+
+        {% if request.GET.category %}
+        <p class="category-title">Category: {{ request.GET.category|title }}</p>
+        {% else %}
+        <p class="category-title">Category: All Categories</p>
+        {% endif %}
+
+        <form method="get" class="mb-4">
+            <select name="category" class="form-select" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                <option value="technology">Technology</option>
+                <option value="business">Business</option>
+                <option value="art">Art</option>
+                <option value="career">Career</option>
+                <option value="health">Health</option>
+                <option value="finance">Finance</option>
+            </select>
+        </form>
+
+        {% if events %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for event in events %}
+            <div class="col">
+                <div class="card h-100 position-relative">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" class="workshop-img" alt="{{ event.title }}">
+                    <div class="card-img-overlay">{{ event.title }}</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <p>{{ event.description|truncatewords:25 }}</p>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Date:</strong> {{ event.date }}</li>
+                        <li class="list-group-item"><strong>Time:</strong> {{ event.time }}</li>
+                       
+                        <li class="list-group-item"><strong>Fee:</strong> ₹{{ event.fee }}</li>
+                    </ul>
+                    <div class="card-body">
+                        <a href="{% url 'event_detail' event.pk %}" class="btn-details">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            No workshops available at the moment.
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

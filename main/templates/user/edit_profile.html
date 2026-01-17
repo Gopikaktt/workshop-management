@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+  <style>
+    :root {
+      --primary-color: #8A4B3B;
+      --secondary-color: #B07563;
+      --bg-color: #FFF3EA;
+      --card-bg: #ffffff;
+      --text-dark: #322618;
+      --text-muted: #5b4a42;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      padding: 0;
+    }
+
+    .profile-card {
+      max-width: 500px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 25px rgba(138, 75, 59, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(138, 75, 59, 0.25);
+    }
+
+    h3 {
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      border-radius: 12px;
+      border: 1px solid #B07563;
+      padding: 10px 12px;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px rgba(138, 75, 59, 0.4);
+    }
+
+    .btn-submit {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 0;
+      margin-top: 20px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    .btn-back {
+      background-color: #B07563;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 25px;
+      padding: 10px 0;
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+      display: inline-block;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-back:hover {
+      opacity: 0.9;
+      text-decoration: none;
+      color: #fff;
+    }
+
+
+   .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+  <div class="container mt-2">
+    <div class="profile-card mt-5" style="margin-top: 80px !important">
+
+      <h3 >Edit Profile</h3>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" name="username" id="username" class="form-control" value="{{ user.username }}" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" name="email" id="email" class="form-control" value="{{ user.email }}" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Save Changes</button>
+      </form>
+
+      <a href="{% url 'user_profile' %}" class="btn-back">&larr; Back to Profile</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

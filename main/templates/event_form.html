@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Event</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.0-beta1/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+
+  <style>
+    body {
+      background-color: #857a72;
+      font-family: "Poppins", sans-serif;
+      padding:  0;
+      color: #322618;
+    }
+
+    .event-form-card {
+      background: #e3e1e1;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 550px;
+      margin: auto;
+      box-shadow: 0 8px 25px rgba(138, 75, 59, 0.18);
+      transition: 0.3s ease;
+    }
+
+    .event-form-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(138, 75, 59, 0.25);
+    }
+
+    .form-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #8A4B3B;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #8A4B3B, #B07563);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px 30px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn-main:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      background-color: #B07563;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .btn-cancel:hover {
+      opacity: 0.9;
+      color: #fff;
+    }
+
+    label {
+      font-weight: 600;
+      color: #8A4B3B;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 12px;
+      background: #f9f6f5;
+      border: 1px solid #c9b8b1;
+    }
+  .navbar {
+            background: linear-gradient(to right, #8A4B3B, #B07563);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">WORKSHOP HUB</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Add Workshops</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  <div class="container mt-4" style="margin-top: 50px !important;">
+
+    <div class="event-form-card">
+
+      <h2 class="form-title">Workshop Details</h2>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-main me-2">Save</button>
+          <a href="{% url 'event_manage' %}" class="btn btn-cancel">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
